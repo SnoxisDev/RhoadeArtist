@@ -1,0 +1,263 @@
+/* style.css */
+:root {
+  --primary-color: #f0f0f0;
+  --secondary-color: #0a0a0a;
+  --accent-color: #ff4d4d;
+  --text-light: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  color: var(--primary-color);
+  background-color: var(--secondary-color);
+  overflow-x: hidden;
+  height: 100vh;
+}
+
+#background-effect {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 77, 77, 0.1) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  z-index: -2;
+  transition: background 0.5s ease-out;
+}
+
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: transparent;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 50px;
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  font-size: 1.8em;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--accent-color);
+}
+
+.nav a {
+  color: var(--text-light);
+  text-decoration: none;
+  margin-left: 30px;
+  font-weight: 600;
+  font-size: 0.9em;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav a:hover {
+  color: var(--accent-color);
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: width 0.3s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.content-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 100px 20px 20px;
+}
+
+.main-content {
+  max-width: 800px;
+  width: 100%;
+}
+
+.intro-text {
+  margin-bottom: 50px;
+}
+
+.pre-headline {
+  font-size: 0.9em;
+  letter-spacing: 3px;
+  font-weight: 400;
+  margin-bottom: 15px;
+  color: var(--accent-color);
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: 4.5em;
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  background: linear-gradient(45deg, #fff, #ddd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 15px;
+}
+
+.sub-headline {
+  font-size: 1.3em;
+  margin-bottom: 25px;
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+.divider {
+  width: 80px;
+  height: 3px;
+  background: var(--accent-color);
+  margin: 0 auto 25px;
+  border-radius: 3px;
+}
+
+.bio-text {
+  font-size: 1.1em;
+  line-height: 1.8;
+  margin: 0 auto 40px;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+.video-container {
+  margin: 60px auto;
+  max-width: 600px;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.video-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.cta-section {
+  margin: 50px 0;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 15px 40px;
+  background-color: var(--accent-color);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 50px;
+  transition: all 0.3s;
+  font-size: 1em;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+}
+
+.cta-button:hover {
+  background-color: #ff3333;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 77, 77, 0.4);
+}
+
+.social-media {
+  margin-top: 60px;
+}
+
+.social-media a {
+  color: var(--text-light);
+  font-size: 1.8em;
+  margin: 0 15px;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.social-media a:hover {
+  opacity: 1;
+  transform: translateY(-5px) scale(1.1);
+  color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 20px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .headline {
+    font-size: 2.8em;
+  }
+
+  .sub-headline {
+    font-size: 1.1em;
+  }
+
+  .bio-text {
+    font-size: 1em;
+  }
+
+  .video-container {
+    max-width: 100%;
+  }
+
+  .social-media a {
+    font-size: 1.5em;
+    margin: 0 10px;
+  }
+}
